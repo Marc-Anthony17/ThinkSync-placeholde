@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ThinkSync</title>
+
+<style>
+    body {
+        margin: 0;
+        background: rgb(12, 12, 12);
+    }
+   
+    /* Fullscreen loading video */
+    #loadingVideo {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 9999;
+        background: black;
+    }
+
+    /* Main content hidden initially */
+    #mainContent {
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Loading Video -->
+<video
+    id="loadingVideo"
+    autoplay
+    muted
+    playsinline
+    preload="auto"
+>
+    <source src="loading.mp4" type="video/mp4">
+</video>
+
+<!-- Main App Content -->
+<div id="mainContent" style="height: 100vh;">
+    
+    <elevenlabs-convai agent-id="agent_4801kdznnz6zew6812a1m9bv10gg"></elevenlabs-convai>
+    <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async></script>
+
+    <iframe src='https://my.spline.design/distortingtypography-JkWD1SWCp6a1yZjaNvinNXnv/' frameborder='0' width='100%' height='100%'></iframe>
+</div>
+
+<script>
+const loadingVideo = document.getElementById('loadingVideo');
+const mainContent = document.getElementById('mainContent');
+
+function showMainContent() {
+    loadingVideo.style.display = 'none';
+    mainContent.style.display = 'block';
+}
+
+// When video ends
+loadingVideo.addEventListener('ended', showMainContent);
+
+// Fallback if video fails
+loadingVideo.addEventListener('error', showMainContent);
+
+// Safety timeout (VERY important)
+setTimeout(showMainContent, 3000);
+</script>
+
+</body>
+</html>
